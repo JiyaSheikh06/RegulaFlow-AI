@@ -1,0 +1,57 @@
+"""All database queries.
+
+RULE: every function that touches customer data takes `owner_id` and filters by it.
+Never fetch a business, document or task by id alone.
+"""
+from __future__ import annotations
+
+import uuid
+from typing import Optional
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from db.models import Business, ComplianceTask, UploadedDocument, User
+
+
+# ------------------------------------------------------------ users (authentication only)
+def get_user_by_email(session: Session, email: str) -> Optional[User]:
+    return session.scalar(select(User).where(User.email == email))
+
+
+def create_user(session: Session, email: str, full_name: str, password_hash: str) -> User:
+    user = User(email=email, full_name=full_name, password_hash=password_hash)
+    session.add(user)
+    session.flush()  # assigns user.id and raises IntegrityError on a duplicate email
+    return user
+
+
+# ------------------------------------------------------------ businesses (owner-scoped)
+def list_businesses(session: Session, owner_id: uuid.UUID) -> list[Business]:
+    stmt = select(Business).where(Business.owner_id == owner_id).order_by(Business.created_at)
+    return list(session.scalars(stmt))
+
+
+def get_business(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID) -> Optional[Business]:
+    stmt = select(Business).where(Business.id == business_id, Business.owner_id == owner_id)
+    return session.scalar(stmt)
+
+
+def count_businesses(session: Session, owner_id: uuid.UUID) -> int:
+    stmt = select(func.count()).select_from(Business).where(Business.owner_id == owner_id)
+    return int(session.scalar(stmt) or 0)
+
+
+# ------------------------------------------------------------ tasks and documents (owner-scoped)
+def list_tasks(session: Session, owner_id: uuid.UUID, business_id: Optional[uuid.UUID] = None) -> list[ComplianceTask]:
+    stmt = select(ComplianceTask).where(ComplianceTask.owner_id == owner_id)
+    if business_id is not None:
+        stmt = stmt.where(ComplianceTask.business_id == business_id)
+    return list(session.scalars(stmt.order_by(ComplianceTask.created_at)))
+
+
+def list_documents(session: Session, owner_id: uuid.UUID, business_id: Optional[uuid.UUID] = None) -> list[UploadedDocument]:
+    stmt = select(UploadedDocument).where(UploadedDocument.owner_id == owner_id)
+    if business_id is not None:
+        stmt = stmt.where(UploadedDocument.business_id == business_id)
+    return list(session.scalars(stmt.order_by(UploadedDocument.uploaded_at)))

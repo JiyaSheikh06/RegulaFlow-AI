@@ -11,6 +11,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+from core.auth import is_authenticated  # noqa: E402
 from core.navigation import DEFAULT_PAGE, get_current_page  # noqa: E402
 from ui.sidebar import render_sidebar  # noqa: E402
 from ui.theme import inject_theme  # noqa: E402
@@ -20,6 +21,7 @@ from views import (  # noqa: E402
     business_profile,
     compliance_assessment,
     dashboard,
+    login,
     my_documents,
 )
 from views import settings as settings_page  # noqa: E402
@@ -35,5 +37,11 @@ PAGES = {
 }
 
 inject_theme()
+
+# ---- Authentication gate: nothing below runs unless someone is signed in ----
+if not is_authenticated():
+    login.render()
+    st.stop()
+
 render_sidebar()
 PAGES.get(get_current_page(), PAGES[DEFAULT_PAGE])()

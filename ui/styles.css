@@ -511,3 +511,45 @@ div[class*="st-key-rfsection-"] { background: linear-gradient(180deg, #FFFFFF 0%
   .rf-empty { padding: 2rem 1rem; }
   .rf-banner { font-size: .85rem; }
 }
+
+
+/* =========================================================
+   Phase 1: auth page, user card, form buttons
+   ========================================================= */
+.rf-auth-brand { text-align: center; margin: 2.5rem 0 1.5rem; }
+.rf-auth-brand .rf-logo { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 1rem; }
+.rf-auth-title { font-family: var(--rf-font-display); font-size: 1.9rem; font-weight: 700; color: var(--rf-forest); }
+.rf-auth-tag { color: var(--rf-muted); margin-top: .3rem; }
+.rf-auth-foot { text-align: center; color: var(--rf-muted); font-size: .8rem; margin-top: 1rem; line-height: 1.5; }
+
+div[class*="st-key-rfauth-card"] {
+  background: #fff; border: 1px solid var(--rf-border); border-radius: 20px;
+  padding: 1.5rem 1.75rem 1.25rem; box-shadow: 0 10px 30px rgba(30,58,42,.10);
+}
+
+/* Form submit buttons: full width, themed */
+.stApp .stFormSubmitButton > button { width: 100%; border-radius: 10px; font-weight: 600; padding: .6rem 1.1rem; }
+.stApp .stFormSubmitButton > button[kind="primaryFormSubmit"],
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"] {
+  background: var(--rf-grad-teal); border: none; color: #fff;
+  box-shadow: 0 4px 12px rgba(47,122,75,.28);
+}
+.stApp .stFormSubmitButton > button[kind="primaryFormSubmit"]:hover,
+.stApp .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+  background: linear-gradient(135deg, #235F3A 0%, #2F7A4B 100%); color: #fff;
+}
+
+/* Signed-in user card (sidebar) */
+.rf-user-card {
+  display: flex; align-items: center; gap: .7rem; margin-top: 1.25rem; padding: .75rem;
+  border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10);
+}
+.rf-avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; font-weight: 700;
+  background: var(--rf-grad-amber); color: #3B2704;
+  display: flex; align-items: center; justify-content: center;
+}
+.rf-user-meta { min-width: 0; }
+.rf-user-name, .rf-user-email { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rf-user-name { color: #fff; font-weight: 600; font-size: .88rem; }
+.rf-user-email { color: #A9C7B0; font-size: .75rem; }
