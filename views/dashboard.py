@@ -1,4 +1,5 @@
 """Dashboard shell. EVERY value here is demo data and is labelled as such."""
+from core.auth import current_user
 import streamlit as st
 
 from core.config import TAGLINE
@@ -15,8 +16,10 @@ from ui.components import (
 
 
 def render() -> None:
+    user = current_user() or {}
+    first_name = (user.get("full_name") or "there").split()[0]
     hero_banner(
-        eyebrow="Welcome to RegulaFlow AI",
+        eyebrow=f"Welcome back, {first_name}",
         title=TAGLINE,
         text=(
             "Understand your regulatory obligations, track what needs doing, and keep your "

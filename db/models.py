@@ -1,0 +1,121 @@
+"""Database tables for RegulaFlow AI."""
+from __future__ import annotations
+
+import uuid
+from datetime import date, datetime
+from typing import Optional
+
+from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+def _created() -> Mapped[datetime]:
+    return mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+def _updated() -> Mapped[datetime]:
+    return mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+# ------------------------------------------------------------ users
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    full_name: Mapped[str] = mapped_column(String(120))
+    password_hash: Mapped[str] = mapped_column(String(255))  # bcrypt hash, never the password
+    is_active: Mapped[bool] = mapped_column(default=True, server_default="true")
+    failed_login_attempts: Mapped[int] = mapped_column(default=0, server_default="0")
+    locked_until: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
+# ------------------------------------------------------------ customer data (owner-scoped)
+class Business(Base):
+    __tablename__ = "businesses"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str] = mapped_column(String(150))
+    business_type: Mapped[str] = mapped_column(String(50))
+    city: Mapped[str] = mapped_column(String(80))
+    address: Mapped[Optional[str]] = mapped_column(Text)
+    staff_count: Mapped[int] = mapped_column(default=0, server_default="0")
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _updated()
+
+
+class UploadedDocument(Base):
+    __tablename__ = "uploaded_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    business_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("businesses.id", ondelete="CASCADE"), index=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    file_type: Mapped[str] = mapped_column(String(50))
+    file_size_bytes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    storage_path: Mapped[str] = mapped_column(String(500))
+    review_status: Mapped[str] = mapped_column(String(30), default="not_reviewed", server_default="not_reviewed")
+    review_summary: Mapped[Optional[str]] = mapped_column(Text)
+    uploaded_at: Mapped[datetime] = _created()
+
+
+class ComplianceTask(Base):
+    __tablename__ = "compliance_tasks"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    business_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("businesses.id", ondelete="CASCADE"), index=True)
+    requirement_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        ForeignKey("compliance_requirements.id", ondelete="SET NULL")
+    )
+    title: Mapped[str] = mapped_column(String(255))
+    description: Mapped[Optional[str]] = mapped_column(Text)
+    priority: Mapped[str] = mapped_column(String(20), default="medium", server_default="medium")
+    status: Mapped[str] = mapped_column(String(20), default="not_started", server_default="not_started")
+    due_date: Mapped[Optional[date]] = mapped_column(Date)
+    created_at: Mapped[datetime] = _created()
+    updated_at: Mapped[datetime] = _updated()
+
+
+# ------------------------------------------------------------ public regulatory knowledge
+# Filled later, and ONLY from official documents you have verified. Never user-owned.
+class RegulatorySource(Base):
+    __tablename__ = "regulatory_sources"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    title: Mapped[str] = mapped_column(String(300))
+    issuing_authority: Mapped[str] = mapped_column(String(200))
+    source_url: Mapped[Optional[str]] = mapped_column(String(1000))
+    document_type: Mapped[Optional[str]] = mapped_column(String(80))
+    jurisdiction: Mapped[Optional[str]] = mapped_column(String(120))
+    publication_date: Mapped[Optional[date]] = mapped_column(Date)
+    verification_status: Mapped[str] = mapped_column(
+        String(30), default="needs_verification", server_default="needs_verification"
+    )
+    notes: Mapped[Optional[str]] = mapped_column(Text)
+    created_at: Mapped[datetime] = _created()
+
+
+class ComplianceRequirement(Base):
+    __tablename__ = "compliance_requirements"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # RESTRICT: a requirement can never exist without the official source it came from
+    source_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("regulatory_sources.id", ondelete="RESTRICT"), index=True
+    )
+    title: Mapped[str] = mapped_column(String(300))
+    summary: Mapped[str] = mapped_column(Text)
+    category: Mapped[Optional[str]] = mapped_column(String(100))
+    source_reference: Mapped[Optional[str]] = mapped_column(String(200))  # e.g. section / page
+    verification_status: Mapped[str] = mapped_column(
+        String(30), default="needs_verification", server_default="needs_verification"
+    )
+    created_at: Mapped[datetime] = _created()
