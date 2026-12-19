@@ -42,6 +42,31 @@ def count_businesses(session: Session, owner_id: uuid.UUID) -> int:
     return int(session.scalar(stmt) or 0)
 
 
+_BUSINESS_FIELDS = {
+    "name", "business_type", "business_structure", "province", "city",
+    "address", "staff_count", "operating_status", "details",
+}
+
+
+def create_business(session: Session, owner_id: uuid.UUID, data: dict) -> Business:
+    business = Business(owner_id=owner_id, **{k: v for k, v in data.items() if k in _BUSINESS_FIELDS})
+    session.add(business)
+    session.flush()
+    return business
+
+
+def update_business(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID, data: dict) -> Optional[Business]:
+    """Returns None if the business does not belong to owner_id."""
+    business = get_business(session, owner_id, business_id)
+    if business is None:
+        return None
+    for key, value in data.items():
+        if key in _BUSINESS_FIELDS:
+            setattr(business, key, value)
+    session.flush()
+    return business
+
+
 # ------------------------------------------------------------ tasks and documents (owner-scoped)
 def list_tasks(session: Session, owner_id: uuid.UUID, business_id: Optional[uuid.UUID] = None) -> list[ComplianceTask]:
     stmt = select(ComplianceTask).where(ComplianceTask.owner_id == owner_id)

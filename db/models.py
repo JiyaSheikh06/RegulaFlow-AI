@@ -5,7 +5,7 @@ import uuid
 from datetime import date, datetime
 from typing import Optional
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -47,6 +47,10 @@ class Business(Base):
     city: Mapped[str] = mapped_column(String(80))
     address: Mapped[Optional[str]] = mapped_column(Text)
     staff_count: Mapped[int] = mapped_column(default=0, server_default="0")
+    business_structure: Mapped[str] = mapped_column(String(40), default="other", server_default="other")
+    province: Mapped[str] = mapped_column(String(40), default="Punjab", server_default="Punjab")
+    operating_status: Mapped[str] = mapped_column(String(20), default="planning", server_default="planning")
+    details: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _updated()
 
@@ -107,14 +111,13 @@ class ComplianceRequirement(Base):
     __tablename__ = "compliance_requirements"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    # RESTRICT: a requirement can never exist without the official source it came from
     source_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("regulatory_sources.id", ondelete="RESTRICT"), index=True
     )
     title: Mapped[str] = mapped_column(String(300))
     summary: Mapped[str] = mapped_column(Text)
     category: Mapped[Optional[str]] = mapped_column(String(100))
-    source_reference: Mapped[Optional[str]] = mapped_column(String(200))  # e.g. section / page
+    source_reference: Mapped[Optional[str]] = mapped_column(String(200))
     verification_status: Mapped[str] = mapped_column(
         String(30), default="needs_verification", server_default="needs_verification"
     )

@@ -231,3 +231,22 @@ def primary_button(label, key=None, icon_name=None, disabled=False, on_click=Non
 def secondary_button(label, key=None, icon_name=None, disabled=False, on_click=None, args=None) -> bool:
     return st.button(label, key=key, type="secondary", icon=icon_name,
                      disabled=disabled, on_click=on_click, args=args)
+
+# ---------------- wizard progress
+def step_indicator(steps: Sequence[str], current: int) -> None:
+    """Horizontal progress indicator. `current` is zero-based."""
+    parts = []
+    for i, label in enumerate(steps):
+        state = "done" if i < current else "active" if i == current else "todo"
+        dot = icon("check-circle", 16) if state == "done" else str(i + 1)
+        parts.append(
+            f'<div class="rf-step rf-step-{state}"><span class="rf-step-dot">{dot}</span>'
+            f'<span class="rf-step-label">{escape(label)}</span></div>'
+        )
+        if i < len(steps) - 1:
+            line = " rf-line-done" if i < current else ""
+            parts.append(f'<div class="rf-step-line{line}"></div>')
+    render_html(
+        f'<div class="rf-steps-meta">Step {current + 1} of {len(steps)}</div>'
+        f'<div class="rf-steps">{"".join(parts)}</div>'
+    )
