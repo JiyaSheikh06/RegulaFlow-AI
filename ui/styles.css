@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   RegulaFlow AI design tokens
+   ========================================================= */
+:root {
+  --rf-ivory: #F5F7F4;
+  --rf-surface: #FFFFFF;
+  --rf-surface-alt: #F9FAF8;
+
+  --rf-forest: #0B2E28;
+  --rf-forest-2: #12493F;
+
+  --rf-teal: #0E7C74;
+  --rf-teal-dark: #0A625C;
+  --rf-teal-soft: #DDF1EE;
+
+  --rf-amber: #C98A1B;
+  --rf-amber-light: #F0C46B;
+  --rf-amber-dark: #7C500A;
+  --rf-amber-soft: #FBF1DC;
+
+  --rf-text: #14231F;
+  --rf-muted: #5B6B66;
+  --rf-border: #E1E7E3;
+  --rf-border-soft: #EBF0ED;
+  --rf-track: #E4EAE6;
+
+  --rf-success: #2F7D57;
+  --rf-success-soft: #E3F1E9;
+  --rf-danger: #B04632;
+  --rf-danger-soft: #F6E4E0;
+  --rf-neutral: #5C665F;
+  --rf-neutral-soft: #ECEFEC;
+
+  --rf-radius: 14px;
+  --rf-shadow: 0 1px 2px rgba(11,46,40,.04), 0 6px 20px rgba(11,46,40,.05);
+  --rf-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --rf-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+/* =========================================================
+   Global
+   ========================================================= */
+.stApp { background: var(--rf-ivory); color: var(--rf-text); }
+
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea,
+.stApp button, .stApp select, .stApp td, .stApp th, .stApp div[data-baseweb] {
+  font-family: var(--rf-font-body);
+}
+[class^="rf-"], [class*=" rf-"] { font-family: var(--rf-font-body); }
+
+.stApp h1, .stApp h2, .stApp h3 {
+  font-family: var(--rf-font-display);
+  color: var(--rf-forest);
+  letter-spacing: -0.01em;
+}
+
+.block-container, [data-testid="stMainBlockContainer"] {
+  max-width: 1180px;
+  padding-top: 2.2rem;
+  padding-bottom: 4rem;
+}
+
+#MainMenu, footer { visibility: hidden; }
+[data-testid="stDeployButton"], [data-testid="stAppDeployButton"], .stDeployButton { display: none; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* =========================================================
+   Buttons (main area)
+   ========================================================= */
+.stApp .stButton > button,
+.stApp .stFormSubmitButton > button,
+.stApp .stDownloadButton > button {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[data-testid="stBaseButton-primary"] {
+  background: var(--rf-teal); border: 1px solid var(--rf-teal); color: #fff;
+}
+.stApp .stButton > button[kind="primary"]:hover,
+.stApp .stButton > button[data-testid="stBaseButton-primary"]:hover {
+  background: var(--rf-teal-dark); border-color: var(--rf-teal-dark); color: #fff;
+}
+.stApp .stButton > button[kind="secondary"],
+.stApp .stButton > button[data-testid="stBaseButton-secondary"] {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); color: var(--rf-forest);
+}
+.stApp .stButton > button[kind="secondary"]:hover,
+.stApp .stButton > button[data-testid="stBaseButton-secondary"]:hover {
+  border-color: var(--rf-teal); color: var(--rf-teal);
+}
+.stApp .stButton > button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Inputs */
+.stTextInput input, .stTextArea textarea, .stNumberInput input,
+.stSelectbox div[data-baseweb="select"] > div {
+  border-radius: 10px;
+  border-color: var(--rf-border);
+  background: #fff;
+}
+
+/* =========================================================
+   Sidebar
+   ========================================================= */
+section[data-testid="stSidebar"] { background: var(--rf-forest); border-right: none; }
+section[data-testid="stSidebar"] > div { background: var(--rf-forest); }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.35rem; }
+
+.rf-brand {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .25rem .25rem 1.25rem; margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.rf-logo {
+  width: 40px; height: 40px; border-radius: 12px; color: #fff; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--rf-teal), #1F9A91);
+  display: flex; align-items: center; justify-content: center;
+}
+.rf-brand-name { font-family: var(--rf-font-display); font-size: 1.25rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.rf-brand-tag { font-size: .72rem; color: #A9C4B9; margin-top: .2rem; }
+.rf-nav-label {
+  font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #7FA195; font-weight: 600; padding: 0 .5rem; margin: .5rem 0 .75rem;
+}
+.rf-sidebar-note {
+  margin-top: 1.5rem; padding: .85rem; border-radius: 12px; font-size: .78rem; line-height: 1.45;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); color: #C7DAD1;
+}
+.rf-sidebar-note strong { color: var(--rf-amber-light); }
+
+/* Navigation buttons: secondary = idle item, primary = active item */
+section[data-testid="stSidebar"] .stButton { width: 100%; }
+section[data-testid="stSidebar"] .stButton > button {
+  width: 100%; justify-content: flex-start; text-align: left;
+  border-radius: 10px; padding: .6rem .85rem; font-weight: 500; box-shadow: none;
+  border: 1px solid transparent;
+}
+section[data-testid="stSidebar"] .stButton > button p { color: inherit; }
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {
+  background: transparent; color: #CFE0D8; border-color: transparent;
+}
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover,
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {
+  background: rgba(255,255,255,.07); color: #fff; border-color: transparent;
+}
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
+  background: rgba(255,255,255,.12); color: #fff; border-color: transparent;
+  box-shadow: inset 3px 0 0 var(--rf-amber-light);
+}
+
+/* =========================================================
+   Page header
+   ========================================================= */
+.rf-page-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rf-border);
+}
+.rf-eyebrow {
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--rf-teal); margin-bottom: .35rem;
+}
+.rf-page-title {
+  font-family: var(--rf-font-display); font-size: 2rem; line-height: 1.15;
+  font-weight: 700; color: var(--rf-forest);
+}
+.rf-page-subtitle { margin-top: .45rem; color: var(--rf-muted); font-size: 1rem; max-width: 46rem; }
+
+/* Section titles */
+.rf-section-title { margin: 1.75rem 0 .75rem; }
+.rf-section-title-row { display: flex; align-items: center; gap: .6rem; }
+.rf-section-title-text { font-family: var(--rf-font-display); font-size: 1.25rem; font-weight: 700; color: var(--rf-forest); }
+.rf-section-sub { color: var(--rf-muted); font-size: .9rem; margin-top: .2rem; }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.rf-hero {
+  position: relative; overflow: hidden; color: #fff; border-radius: 20px;
+  padding: 2rem 2.2rem; margin-bottom: 1.25rem; box-shadow: var(--rf-shadow);
+  background: linear-gradient(135deg, var(--rf-forest) 0%, var(--rf-forest-2) 55%, var(--rf-teal) 100%);
+}
+.rf-hero::after {
+  content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px;
+  border-radius: 50%; background: rgba(255,255,255,.06);
+}
+.rf-hero::before {
+  content: ""; position: absolute; right: 60px; bottom: -90px; width: 170px; height: 170px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.12);
+}
+.rf-hero .rf-eyebrow { color: var(--rf-amber-light); }
+.rf-hero-title { font-family: var(--rf-font-display); font-size: 1.9rem; font-weight: 700; color: #fff; line-height: 1.2; position: relative; z-index: 1; }
+.rf-hero-text { color: rgba(255,255,255,.86); max-width: 40rem; margin-top: .55rem; position: relative; z-index: 1; }
+
+/* =========================================================
+   Cards, metrics, form sections
+   ========================================================= */
+.rf-metric {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius);
+  padding: 1.1rem 1.2rem; box-shadow: var(--rf-shadow); min-height: 150px;
+}
+.rf-metric-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem;
+  min-height: 2.6rem; margin-bottom: .4rem;
+}
+.rf-metric-label { font-size: .85rem; font-weight: 500; color: var(--rf-muted); line-height: 1.3; }
+.rf-metric-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.rf-metric-value { font-family: var(--rf-font-display); font-size: 2rem; font-weight: 700; color: var(--rf-forest); line-height: 1.1; }
+.rf-metric-foot { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.rf-metric-help { font-size: .8rem; color: var(--rf-muted); }
+
+.rf-tone-teal .rf-metric-icon { background: var(--rf-teal-soft); color: var(--rf-teal); }
+.rf-tone-amber .rf-metric-icon { background: var(--rf-amber-soft); color: var(--rf-amber-dark); }
+.rf-tone-green .rf-metric-icon { background: var(--rf-success-soft); color: var(--rf-success); }
+.rf-tone-neutral .rf-metric-icon { background: var(--rf-neutral-soft); color: var(--rf-neutral); }
+
+.rf-card {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius);
+  padding: 1.2rem 1.3rem; box-shadow: var(--rf-shadow);
+}
+.rf-feature-icon {
+  width: 40px; height: 40px; border-radius: 12px; margin-bottom: .75rem;
+  background: var(--rf-teal-soft); color: var(--rf-teal);
+  display: flex; align-items: center; justify-content: center;
+}
+.rf-feature-title { font-weight: 600; color: var(--rf-forest); margin-bottom: .3rem; }
+.rf-feature-text { color: var(--rf-muted); font-size: .9rem; line-height: 1.5; }
+
+/* Form section = st.container(key="rfsection-...") styled as a card */
+div[class*="st-key-rfsection-"] {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius);
+  padding: 1.3rem 1.5rem; box-shadow: var(--rf-shadow); margin-bottom: 1rem;
+}
+.rf-form-title { font-weight: 600; font-size: 1.05rem; color: var(--rf-forest); display: flex; align-items: center; gap: .6rem; }
+.rf-form-desc { color: var(--rf-muted); font-size: .9rem; margin: .2rem 0 .6rem; }
+
+/* =========================================================
+   Badges and tags
+   ========================================================= */
+.rf-badge {
+  display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; white-space: nowrap;
+}
+.rf-badge-success { background: var(--rf-success-soft); color: var(--rf-success); }
+.rf-badge-info    { background: var(--rf-teal-soft);    color: var(--rf-teal-dark); }
+.rf-badge-warning { background: var(--rf-amber-soft);   color: var(--rf-amber-dark); }
+.rf-badge-danger  { background: var(--rf-danger-soft);  color: var(--rf-danger); }
+.rf-badge-neutral { background: var(--rf-neutral-soft); color: var(--rf-neutral); }
+
+.rf-demo-tag {
+  display: inline-block; padding: .1rem .5rem; border-radius: 6px; font-size: .62rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  background: var(--rf-amber-soft); color: var(--rf-amber-dark); border: 1px solid #E6D2A2;
+}
+
+/* =========================================================
+   Banners, empty and loading states
+   ========================================================= */
+.rf-banner {
+  display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1.1rem; margin-bottom: 1.25rem;
+  background: var(--rf-amber-soft); border: 1px solid #E8D5A8; border-radius: 12px;
+  color: #5A3E0A; font-size: .9rem; line-height: 1.5;
+}
+.rf-banner svg { flex-shrink: 0; margin-top: 2px; color: var(--rf-amber-dark); }
+
+.rf-empty {
+  text-align: center; padding: 3rem 1.5rem; background: var(--rf-surface);
+  border: 1.5px dashed #D9D3C3; border-radius: 18px; margin: .5rem 0 1rem;
+}
+.rf-empty-icon {
+  width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 1rem;
+  background: var(--rf-teal-soft); color: var(--rf-teal);
+  display: flex; align-items: center; justify-content: center;
+}
+.rf-empty-title { font-family: var(--rf-font-display); font-size: 1.25rem; font-weight: 700; color: var(--rf-forest); }
+.rf-empty-text { color: var(--rf-muted); max-width: 30rem; margin: .45rem auto 0; line-height: 1.55; }
+
+@keyframes rf-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.rf-skeleton-row { display: flex; gap: 1rem; }
+.rf-skeleton-card { flex: 1; background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius); padding: 1.2rem; }
+.rf-skeleton-line {
+  height: 12px; border-radius: 6px; margin-bottom: .7rem;
+  background: linear-gradient(90deg, #EFEBDF 25%, #F8F5EC 37%, #EFEBDF 63%);
+  background-size: 800px 100%; animation: rf-shimmer 1.4s infinite linear;
+}
+
+/* =========================================================
+   Tables, progress, checklist
+   ========================================================= */
+.rf-table-wrap {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); border-radius: var(--rf-radius);
+  overflow-x: auto; box-shadow: var(--rf-shadow);
+}
+.rf-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.rf-table th {
+  text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
+  color: var(--rf-muted); background: var(--rf-surface-alt); padding: .75rem 1rem;
+  border: none; border-bottom: 1px solid var(--rf-border);
+}
+.rf-table td { padding: .85rem 1rem; color: var(--rf-text); border: none; border-bottom: 1px solid var(--rf-border-soft); }
+.rf-table tr:last-child td { border-bottom: none; }
+
+.rf-progress { margin-bottom: 1rem; }
+.rf-progress-head { display: flex; justify-content: space-between; font-size: .88rem; margin-bottom: .35rem; color: var(--rf-text); }
+.rf-progress-head span:last-child { color: var(--rf-muted); font-weight: 600; }
+.rf-progress-track { height: 8px; border-radius: 999px; background: var(--rf-track); overflow: hidden; }
+.rf-progress-fill { height: 100%; border-radius: 999px; background: var(--rf-teal); }
+.rf-progress-fill.rf-fill-amber { background: var(--rf-amber); }
+.rf-progress-fill.rf-fill-green { background: var(--rf-success); }
+
+.rf-checklist-item { display: flex; align-items: center; gap: .7rem; padding: .6rem 0; border-bottom: 1px solid var(--rf-border-soft); font-size: .93rem; }
+.rf-checklist-item:last-child { border-bottom: none; }
+.rf-check {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid #CFC9B8; color: transparent;
+}
+.rf-checklist-item.rf-done .rf-check { background: var(--rf-success); border-color: var(--rf-success); color: #fff; }
+.rf-checklist-item.rf-done .rf-checklist-label { color: var(--rf-muted); text-decoration: line-through; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 768px) {
+  .block-container, [data-testid="stMainBlockContainer"] { padding: 1.5rem 1rem 3rem; }
+  .rf-page-header { flex-direction: column; }
+  .rf-page-title { font-size: 1.6rem; }
+  .rf-hero { padding: 1.5rem 1.25rem; }
+  .rf-hero-title { font-size: 1.5rem; }
+  .rf-skeleton-row { flex-direction: column; }
+}
+
+/* =========================================================
+   Refinements: modern feature cards
+   ========================================================= */
+.rf-feature {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  padding: 1.5rem 1.4rem 1.3rem;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.rf-feature::before {
+  content: "";
+  position: absolute; left: 0; top: 0; right: 0; height: 4px;
+  background: var(--rf-teal);
+}
+.rf-feature:hover {
+  transform: translateY(-3px);
+  border-color: #CBD8D2;
+  box-shadow: 0 2px 4px rgba(11,46,40,.05), 0 12px 28px rgba(11,46,40,.09);
+}
+.rf-feature.rf-tone-amber::before { background: var(--rf-amber); }
+.rf-feature.rf-tone-green::before { background: var(--rf-success); }
+
+.rf-feature.rf-tone-amber .rf-feature-icon { background: var(--rf-amber-soft); color: var(--rf-amber-dark); }
+.rf-feature.rf-tone-green .rf-feature-icon { background: var(--rf-success-soft); color: var(--rf-success); }
+
+.rf-feature-title { font-size: 1.02rem; }
+
+/* Empty state: softer, more modern */
+.rf-empty {
+  border: 1.5px dashed #C9D6D0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFA 100%);
+}
+
+/* Sidebar: slightly cleaner active state */
+section[data-testid="stSidebar"] .stButton > button[kind="primary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
+  background: rgba(255,255,255,.10);
+  box-shadow: inset 3px 0 0 var(--rf-amber-light);
+}
+
+
+/* =========================================================
+   Fresh Kitchen theme (paste at the very end of styles.css)
+   ========================================================= */
+:root {
+  --rf-ivory: #FBF6EC;
+  --rf-surface: #FFFFFF;
+  --rf-surface-alt: #FDF9F1;
+
+  --rf-forest: #1E3A2A;
+  --rf-forest-2: #2A4A33;
+
+  --rf-teal: #2F7A4B;          /* primary: basil green */
+  --rf-teal-dark: #235F3A;
+  --rf-teal-soft: #E3F1E7;
+
+  --rf-amber: #E39B1B;         /* accent: saffron */
+  --rf-amber-light: #F6C65B;
+  --rf-amber-dark: #8A5A07;
+  --rf-amber-soft: #FFF1D6;
+
+  --rf-text: #26271F;
+  --rf-muted: #6B6558;
+  --rf-border: #EADFCB;
+  --rf-border-soft: #F1E8D6;
+  --rf-track: #EBE1CE;
+
+  --rf-success: #3C8D40;
+  --rf-success-soft: #E6F3E3;
+  --rf-danger: #B23A2B;
+  --rf-danger-soft: #F9E3DE;
+  --rf-neutral: #6B6558;
+  --rf-neutral-soft: #F0EADD;
+
+  --rf-shadow: 0 1px 2px rgba(60,40,10,.05), 0 6px 20px rgba(60,40,10,.06);
+
+  --rf-grad-teal:   linear-gradient(135deg, #2F7A4B 0%, #4FA06A 100%);
+  --rf-grad-green:  linear-gradient(135deg, #3C8D40 0%, #66B35A 100%);
+  --rf-grad-amber:  linear-gradient(135deg, #E39B1B 0%, #F4BC4C 100%);
+  --rf-grad-forest: linear-gradient(160deg, #16301F 0%, #1E3A2A 55%, #2A4A33 100%);
+}
+
+/* Page background: warm cream with a faint saffron glow */
+.stApp {
+  background:
+    radial-gradient(900px 420px at 100% -5%, rgba(227,155,27,.10), transparent 60%),
+    linear-gradient(180deg, #FDF9F1 0%, #F8F1E3 100%);
+  background-attachment: fixed;
+}
+
+/* Page title */
+.rf-page-title {
+  background: linear-gradient(90deg, #1E3A2A 0%, #2F7A4B 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* Hero */
+.rf-hero {
+  background:
+    radial-gradient(420px 220px at 90% 0%, rgba(246,198,91,.35), transparent 65%),
+    linear-gradient(120deg, #16301F 0%, #1E3A2A 45%, #2F7A4B 100%);
+  box-shadow: 0 10px 30px rgba(30,58,42,.25);
+}
+
+/* Buttons */
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[data-testid="stBaseButton-primary"] {
+  background: var(--rf-grad-teal);
+  box-shadow: 0 4px 12px rgba(47,122,75,.28);
+}
+.stApp .stButton > button[kind="primary"]:hover,
+.stApp .stButton > button[data-testid="stBaseButton-primary"]:hover {
+  background: linear-gradient(135deg, #235F3A 0%, #2F7A4B 100%);
+  box-shadow: 0 6px 16px rgba(47,122,75,.35);
+}
+.stApp .stButton > button[kind="secondary"]:hover,
+.stApp .stButton > button[data-testid="stBaseButton-secondary"]:hover {
+  border-color: var(--rf-amber); color: var(--rf-amber-dark);
+}
+
+/* Sidebar */
+.rf-logo { background: var(--rf-grad-amber); color: #3B2704; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.rf-brand-tag, .rf-nav-label { color: #A9C7B0; }
+section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
+section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] { color: #DCE9DE; }
+
+/* Icon tiles and shadows */
+.rf-feature.rf-tone-teal .rf-feature-icon,
+.rf-feature .rf-feature-icon { box-shadow: 0 6px 14px rgba(47,122,75,.25); }
+.rf-feature.rf-tone-amber .rf-feature-icon { box-shadow: 0 6px 14px rgba(227,155,27,.30); }
+.rf-feature.rf-tone-green .rf-feature-icon { box-shadow: 0 6px 14px rgba(60,141,64,.25); }
+.rf-tone-neutral .rf-metric-icon { background: linear-gradient(135deg, #8A7B62, #B3A488); }
+.rf-metric.rf-tone-neutral::before { background: linear-gradient(135deg, #8A7B62, #B3A488); }
+
+/* Feature cards: warm tints */
+.rf-feature { background: linear-gradient(180deg, #FFFFFF 0%, #F6FAF3 100%); }
+.rf-feature.rf-tone-amber { background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E8 100%); }
+.rf-feature.rf-tone-green { background: linear-gradient(180deg, #FFFFFF 0%, #F4FAF1 100%); }
+.rf-feature:hover { border-color: #D9C9A8; box-shadow: 0 2px 4px rgba(60,40,10,.06), 0 12px 28px rgba(60,40,10,.10); }
+
+/* Empty state */
+.rf-empty {
+  background:
+    radial-gradient(360px 160px at 50% 0%, rgba(227,155,27,.10), transparent 70%),
+    #FFFFFF;
+  border: 1.5px dashed #DCCBA8;
+}
+.rf-empty-icon { background: var(--rf-grad-teal); box-shadow: 0 8px 18px rgba(47,122,75,.28); }
+
+/* Tables, form sections, banner */
+.rf-table th { background: linear-gradient(180deg, #FDF9F1, #F6EEDD); }
+div[class*="st-key-rfsection-"] { background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF6 100%); }
+.rf-banner { background: linear-gradient(90deg, #FFF1D6 0%, #FFF8E6 100%); border-color: #EBD79F; }
+
+
+/* =========================================================
+   Mobile refinements (paste at the very end of styles.css)
+   ========================================================= */
+@media (max-width: 768px) {
+  .stApp { background-attachment: scroll; }
+
+  .rf-metric  { min-height: auto; }
+  .rf-feature { min-height: auto; padding: 1.2rem 1.1rem; }
+
+  div[class*="st-key-rfsection-"] { padding: 1rem 1rem; }
+
+  .rf-table { font-size: .85rem; }
+  .rf-table th, .rf-table td { padding: .65rem .75rem; }
+
+  .rf-empty { padding: 2rem 1rem; }
+  .rf-banner { font-size: .85rem; }
+}
