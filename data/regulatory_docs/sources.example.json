@@ -1,0 +1,17 @@
+{
+  "_instructions": "Copy this file to sources.json, then fill in ONE entry per official PDF. Delete this line. Use dates as YYYY-MM-DD or 'Not provided'. Set verified to true ONLY after you have checked the document on the official website.",
+  "sources": [
+    {
+      "file": "REPLACE_WITH_PDF_FILE_NAME.pdf",
+      "title": "REPLACE_WITH_OFFICIAL_DOCUMENT_TITLE",
+      "department": "REPLACE_WITH_ISSUING_DEPARTMENT",
+      "source_url": "REPLACE_WITH_OFFICIAL_URL_WHERE_YOU_DOWNLOADED_IT",
+      "jurisdiction": "Punjab",
+      "publication_date": "Not provided",
+      "effective_date": "Not provided",
+      "verification_date": "REPLACE_WITH_TODAY_AS_YYYY-MM-DD",
+      "version": "Not provided",
+      "verified": false
+    }
+  ]
+}
