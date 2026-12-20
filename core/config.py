@@ -29,6 +29,7 @@ class Settings:
     app_env: str
     database_url: str = field(repr=False)
     groq_api_key: str = field(repr=False)
+    groq_model: str = "openai/gpt-oss-120b"
 
     @property
     def database_configured(self) -> bool:
@@ -44,4 +45,5 @@ def get_settings() -> Settings:
         app_env=_read("APP_ENV", "development"),
         database_url=_read("DATABASE_URL"),
         groq_api_key=_read("GROQ_API_KEY"),
+        groq_model=_read("GROQ_MODEL", "openai/gpt-oss-120b"),
     )

@@ -1,0 +1,12 @@
+{
+  "questions": [
+    {
+      "question": "What are the food safety requirements for restaurants?",
+      "expected_title": "The Punjab Pure Food Rules, 2011"
+    },
+    {
+      "question": "What are the main functions and powers of the Punjab Food Authority?",
+      "expected_title": "The Punjab Food Authority Act, 2011"
+    }
+  ]
+}
