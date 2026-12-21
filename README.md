@@ -3,10 +3,10 @@
 ### Smart Compliance. Simplified Business.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AI-Powered-7C3AED?style=for-the-badge" alt="AI Powered" />
-  <img src="https://img.shields.io/badge/RAG-Enabled-2563EB?style=for-the-badge" alt="RAG Enabled" />
-  <img src="https://img.shields.io/badge/Agentic_AI-Ready-0D9488?style=for-the-badge" alt="Agentic AI Ready" />
-  <img src="https://img.shields.io/badge/Region-Punjab%2C%20Pakistan-16A34A?style=for-the-badge" alt="Punjab Pakistan" />
+  <img src="https://img.shields.io/badge/AI-Powered-7C3AED?style=for-the-badge" alt="AI-Powered" />&nbsp;
+  <img src="https://img.shields.io/badge/RAG-Enabled-2563EB?style=for-the-badge" alt="RAG-Enabled" />&nbsp;
+  <img src="https://img.shields.io/badge/Agentic_AI-Ready-0D9488?style=for-the-badge" alt="AgenticAI-Ready" />&nbsp;
+  <img src="https://img.shields.io/badge/Region-Punjab%2C%20Pakistan-16A34A?style=for-the-badge" alt="Punjab-Pakistan" />
 </p>
 
 <p align="center">
@@ -234,7 +234,7 @@ RegulaFlowAI/
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/JiyaSheikh06/RegulaFlow-AI.git
 cd RegulaFlowAI
 ```
 
@@ -347,13 +347,9 @@ Regulatory compliance should not require business owners to spend hours navigati
 
 By combining verified regulatory knowledge, RAG-based intelligence, document analysis, and personalized compliance workflows, RegulaFlow AI aims to turn complex regulatory information into clear and actionable guidance.
 
-\<p align="center">
-&#x20; \<b>RegulaFlow AI\</b>\<br/>
-&#x20; \<i>Understand Regulations. Simplify Compliance. Focus on Your Business.\</i>
-\</p>
+<p align="center">
+  <strong>RegulaFlow AI</strong><br>
+  <em>Understand Regulations. Simplify Compliance. Focus on Your Business.</em>
+</p>
 
----
-
-\<p align="center">
-&#x20; Made with ❤️ in Pakistan 🇵🇰
-\</p>
+<hr>
