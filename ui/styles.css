@@ -593,3 +593,19 @@ div[class*="st-key-rfauth-card"] {
 .rf-ul { margin: .1rem 0 .2rem 1.1rem; padding: 0; color: var(--rf-text); font-size: .93rem; line-height: 1.6; }
 .rf-snippet { background: var(--rf-surface-alt, #FDF9F1); border-left: 3px solid var(--rf-amber); border-radius: 6px;
   padding: .6rem .8rem; margin: .3rem 0 .5rem; color: var(--rf-muted); font-size: .85rem; line-height: 1.5; }
+
+
+  /* =========================================================
+   Phase 6: action plan task cards
+   ========================================================= */
+div[class*="st-key-rftask-"] {
+  background: var(--rf-surface); border: 1px solid var(--rf-border); border-left-width: 4px;
+  border-radius: var(--rf-radius); padding: 1rem 1.2rem .6rem; margin-bottom: .8rem; box-shadow: var(--rf-shadow);
+}
+div[class*="st-key-rftask-high-"]   { border-left-color: var(--rf-danger); }
+div[class*="st-key-rftask-medium-"] { border-left-color: var(--rf-amber); }
+div[class*="st-key-rftask-low-"]    { border-left-color: #9DB5A8; }
+.rf-task-title { font-weight: 700; font-size: 1.02rem; color: var(--rf-forest); margin-bottom: .45rem; }
+.rf-task-badges { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.rf-task-meta { padding-top: 1.7rem; color: var(--rf-muted); font-size: .88rem; }
+.rf-task-para { margin-bottom: .55rem; }

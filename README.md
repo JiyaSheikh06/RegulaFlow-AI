@@ -225,6 +225,9 @@ RegulaFlowAI/
 ├── documents/
 |   ├── ...
 |
+├── planning/
+|   ├── ...
+|
 ├── rag/
 |   ├── ...
 |
@@ -237,8 +240,6 @@ RegulaFlowAI/
 └── views/
     └── ...
 ```
-
-*The structure above represents the main project organization; additional modules may be added as development progresses.*
 
 ---
 

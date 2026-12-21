@@ -5,7 +5,7 @@ import uuid
 from datetime import date, datetime
 from typing import Optional
 
-from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, func
+from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text, func, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -83,6 +83,9 @@ class UploadedDocument(Base):
 
 class ComplianceTask(Base):
     __tablename__ = "compliance_tasks"
+    __table_args__ = (
+        Index("uq_task_key", "business_id", "task_key", unique=True, postgresql_where=text("task_key <> ''")),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
@@ -93,10 +96,30 @@ class ComplianceTask(Base):
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[Optional[str]] = mapped_column(Text)
     priority: Mapped[str] = mapped_column(String(20), default="medium", server_default="medium")
-    status: Mapped[str] = mapped_column(String(20), default="not_started", server_default="not_started")
-    due_date: Mapped[Optional[date]] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String(20), default="pending", server_default="pending")
+    due_date: Mapped[Optional[date]] = mapped_column(Date)  # OFFICIAL due date only
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = _updated()
+    # Phase 6: generated plan fields
+    task_key: Mapped[str] = mapped_column(String(64), default="", server_default="")
+    kind: Mapped[str] = mapped_column(String(20), default="requirement", server_default="requirement")
+    area: Mapped[str] = mapped_column(String(150), default="", server_default="")
+    related_requirement: Mapped[str] = mapped_column(String(300), default="", server_default="")
+    department: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    applicability: Mapped[str] = mapped_column(String(40), default="", server_default="")
+    required_documents: Mapped[list] = mapped_column(JSON, default=list, server_default="[]")
+    sources: Mapped[list] = mapped_column(JSON, default=list, server_default="[]")
+    priority_reason: Mapped[str] = mapped_column(Text, default="", server_default="")
+    due_date_evidence: Mapped[str] = mapped_column(Text, default="", server_default="")
+    needs_review: Mapped[bool] = mapped_column(default=False, server_default="false")
+    review_reason: Mapped[str] = mapped_column(Text, default="", server_default="")
+    notes: Mapped[str] = mapped_column(Text, default="", server_default="")
+    reminder_date: Mapped[Optional[date]] = mapped_column(Date)  # the user's own reminder, never official
+    is_current: Mapped[bool] = mapped_column(default=True, server_default="true")
+    assessment_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        ForeignKey("compliance_assessments.id", ondelete="SET NULL")
+    )
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
 
 
 # ------------------------------------------------------------ public regulatory knowledge

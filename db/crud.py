@@ -5,6 +5,7 @@ Never fetch a business, document or task by id alone.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import uuid
 from typing import Optional
 
@@ -205,5 +206,91 @@ def delete_document(session: Session, owner_id: uuid.UUID, document_id: uuid.UUI
     session.execute(delete(DocumentFile).where(
         DocumentFile.document_id == doc.id, DocumentFile.owner_id == owner_id))
     session.delete(doc)
+    session.flush()
+    return True
+
+# ------------------------------------------------------------ action plan tasks (owner-scoped)
+_TASK_REFRESH_FIELDS = {
+    "title", "description", "priority", "priority_reason", "kind", "area", "related_requirement",
+    "department", "applicability", "required_documents", "sources", "due_date", "due_date_evidence",
+    "needs_review", "review_reason",
+}
+
+
+def get_task(session: Session, owner_id: uuid.UUID, task_id: uuid.UUID) -> Optional[ComplianceTask]:
+    stmt = select(ComplianceTask).where(ComplianceTask.id == task_id, ComplianceTask.owner_id == owner_id)
+    return session.scalar(stmt)
+
+
+def sync_tasks(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID,
+               assessment_id: Optional[uuid.UUID], candidates: list[dict]) -> dict:
+    """Merges generated tasks into the saved plan.
+
+    New task_key -> created as Pending. Known task_key -> content refreshed, but status, notes and the
+    user's reminder date are NEVER touched. A saved task that is no longer generated is kept and marked
+    is_current=False (never deleted automatically). Raises PermissionError for someone else's business."""
+    if get_business(session, owner_id, business_id) is None:
+        raise PermissionError("Business not found for this user.")
+    existing = {
+        t.task_key: t
+        for t in session.scalars(select(ComplianceTask).where(
+            ComplianceTask.owner_id == owner_id, ComplianceTask.business_id == business_id,
+            ComplianceTask.task_key != ""))
+    }
+    seen: set[str] = set()
+    created = updated = retired = 0
+    for candidate in candidates:
+        key = candidate["task_key"]
+        if key in seen:
+            continue
+        seen.add(key)
+        data = {k: v for k, v in candidate.items() if k in _TASK_REFRESH_FIELDS}
+        data["assessment_id"] = assessment_id
+        task = existing.get(key)
+        if task is None:
+            session.add(ComplianceTask(owner_id=owner_id, business_id=business_id, task_key=key,
+                                       status="pending", is_current=True, **data))
+            created += 1
+        else:
+            for field, value in data.items():
+                setattr(task, field, value)
+            task.is_current = True
+            updated += 1
+    for key, task in existing.items():
+        if key not in seen and task.is_current:
+            task.is_current = False
+            retired += 1
+    session.flush()
+    return {"created": created, "updated": updated, "retired": retired}
+
+
+def update_task_status(session: Session, owner_id: uuid.UUID, task_id: uuid.UUID, status: str):
+    task = get_task(session, owner_id, task_id)
+    if task is None:
+        return None
+    task.status = status
+    task.completed_at = datetime.now(timezone.utc) if status == "completed" else None
+    session.flush()
+    return task
+
+
+def update_task_notes(session: Session, owner_id: uuid.UUID, task_id: uuid.UUID, reminder_date, notes: str):
+    task = get_task(session, owner_id, task_id)
+    if task is None:
+        return None
+    task.reminder_date = reminder_date
+    task.notes = notes
+    session.flush()
+    return task
+
+
+def delete_task(session: Session, owner_id: uuid.UUID, task_id: uuid.UUID) -> Optional[bool]:
+    """None = not found for this owner, False = still in the current plan (not removed), True = removed."""
+    task = get_task(session, owner_id, task_id)
+    if task is None:
+        return None
+    if task.is_current:
+        return False
+    session.delete(task)
     session.flush()
     return True
