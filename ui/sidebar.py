@@ -44,8 +44,8 @@ def render_sidebar() -> None:
         render_html(
             f"""
             <div class="rf-sidebar-note">
-              <strong>Demo data</strong><br>
-              Dashboard figures are placeholders until later phases.<br>Version {escape(APP_VERSION)}
+              <strong>Guidance only</strong><br>
+              Not legal advice. Does not certify compliance.<br>Version {escape(APP_VERSION)}
             </div>
             <div class="rf-user-card">
               <div class="rf-avatar">{initial}</div>

@@ -609,3 +609,30 @@ div[class*="st-key-rftask-low-"]    { border-left-color: #9DB5A8; }
 .rf-task-badges { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .rf-task-meta { padding-top: 1.7rem; color: var(--rf-muted); font-size: .88rem; }
 .rf-task-para { margin-bottom: .55rem; }
+
+
+/* =========================================================
+   Phase 7: dashboard
+   ========================================================= */
+.rf-next {
+  background: linear-gradient(90deg, var(--rf-teal-soft), #FFFFFF); border: 1px solid var(--rf-border);
+  border-left: 4px solid var(--rf-teal); border-radius: var(--rf-radius); padding: .85rem 1.2rem;
+}
+.rf-next-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rf-teal); }
+.rf-next-text { color: var(--rf-forest); font-weight: 600; margin-top: .15rem; }
+
+.rf-bars { display: flex; flex-direction: column; gap: .7rem; margin-top: .4rem; }
+.rf-bar-row { display: grid; grid-template-columns: 9.5rem 1fr 2rem; align-items: center; gap: .7rem; font-size: .88rem; }
+.rf-bar-label { color: var(--rf-text); }
+.rf-bar-track { height: 10px; background: var(--rf-track); border-radius: 999px; overflow: hidden; }
+.rf-bar-fill { height: 100%; border-radius: 999px; min-width: 4px; }
+.rf-bar-teal { background: var(--rf-grad-teal, var(--rf-teal)); }
+.rf-bar-green { background: var(--rf-grad-green, var(--rf-success)); }
+.rf-bar-amber { background: var(--rf-grad-amber, var(--rf-amber)); }
+.rf-bar-red { background: var(--rf-danger); }
+.rf-bar-neutral { background: #A9B4AE; }
+.rf-bar-count { text-align: right; font-weight: 700; color: var(--rf-muted); }
+
+@media (max-width: 768px) {
+  .rf-bar-row { grid-template-columns: 6.5rem 1fr 1.8rem; }
+}
