@@ -5,7 +5,7 @@ import uuid
 from datetime import date, datetime
 from typing import Optional
 
-from sqlalchemy import JSON, Date, DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -68,6 +68,17 @@ class UploadedDocument(Base):
     review_status: Mapped[str] = mapped_column(String(30), default="not_reviewed", server_default="not_reviewed")
     review_summary: Mapped[Optional[str]] = mapped_column(Text)
     uploaded_at: Mapped[datetime] = _created()
+    # Phase 5: review results
+    document_type: Mapped[str] = mapped_column(String(40), default="unknown", server_default="unknown")
+    issue_date: Mapped[Optional[date]] = mapped_column(Date)
+    expiry_date: Mapped[Optional[date]] = mapped_column(Date)
+    fields: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")
+    review: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")
+    extraction_method: Mapped[str] = mapped_column(String(20), default="", server_default="")
+    ocr_confidence: Mapped[Optional[float]] = mapped_column(Float)
+    content_sha256: Mapped[str] = mapped_column(String(64), default="", server_default="")
+    used_ai: Mapped[bool] = mapped_column(default=False, server_default="false")
+    reviewed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
 
 
 class ComplianceTask(Base):
@@ -159,3 +170,18 @@ class AssessmentItem(Base):
     verification_status: Mapped[str] = mapped_column(String(40))
     needs_review: Mapped[bool] = mapped_column(default=False)
     review_reason: Mapped[str] = mapped_column(Text, default="")
+
+
+    # ------------------------------------------------------------ Phase 5: stored upload bytes (owner-scoped)
+class DocumentFile(Base):
+    """The stored bytes of an upload, in their own table so document lists never load file contents.
+    Customer files live ONLY here, never in the public regulatory index (data/chroma)."""
+    __tablename__ = "document_files"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("uploaded_documents.id", ondelete="CASCADE"), unique=True, index=True
+    )
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = _created()

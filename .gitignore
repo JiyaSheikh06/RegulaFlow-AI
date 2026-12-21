@@ -8,3 +8,4 @@ __pycache__/
 .idea/
 .DS_Store
 data/customer_uploads/
+data/sample_uploads/

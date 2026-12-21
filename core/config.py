@@ -30,6 +30,7 @@ class Settings:
     database_url: str = field(repr=False)
     groq_api_key: str = field(repr=False)
     groq_model: str = "openai/gpt-oss-120b"
+    tesseract_cmd: str = ""
 
     @property
     def database_configured(self) -> bool:
@@ -46,4 +47,5 @@ def get_settings() -> Settings:
         database_url=_read("DATABASE_URL"),
         groq_api_key=_read("GROQ_API_KEY"),
         groq_model=_read("GROQ_MODEL", "openai/gpt-oss-120b"),
+        tesseract_cmd=_read("TESSERACT_CMD"),
     )

@@ -8,11 +8,12 @@ from __future__ import annotations
 import uuid
 from typing import Optional
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from db.models import AssessmentItem, Business, ComplianceAssessment, ComplianceTask, UploadedDocument, User
-
+from db.models import (
+    AssessmentItem, Business, ComplianceAssessment, ComplianceTask, DocumentFile, UploadedDocument, User,
+)
 # ------------------------------------------------------------ users (authentication only)
 def get_user_by_email(session: Session, email: str) -> Optional[User]:
     return session.scalar(select(User).where(User.email == email))
@@ -125,3 +126,84 @@ def get_latest_assessment(session: Session, owner_id: uuid.UUID, business_id: uu
         .order_by(AssessmentItem.position)
     ))
     return assessment, items
+
+
+# ------------------------------------------------------------ documents (owner-scoped)
+_DOC_CREATE_FIELDS = {"filename", "file_type", "file_size_bytes", "content_sha256"}
+_DOC_REVIEW_FIELDS = {
+    "document_type", "issue_date", "expiry_date", "fields", "review", "extraction_method",
+    "ocr_confidence", "used_ai", "review_status", "review_summary", "reviewed_at",
+}
+
+
+def count_documents(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID) -> int:
+    stmt = (select(func.count()).select_from(UploadedDocument)
+            .where(UploadedDocument.owner_id == owner_id, UploadedDocument.business_id == business_id))
+    return int(session.scalar(stmt) or 0)
+
+
+def find_duplicate(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID, sha256: str):
+    stmt = select(UploadedDocument).where(
+        UploadedDocument.owner_id == owner_id, UploadedDocument.business_id == business_id,
+        UploadedDocument.content_sha256 == sha256,
+    )
+    return session.scalar(stmt)
+
+
+def create_document(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID,
+                    data: dict, content: bytes) -> UploadedDocument:
+    """Raises PermissionError if the business does not belong to owner_id."""
+    if get_business(session, owner_id, business_id) is None:
+        raise PermissionError("Business not found for this user.")
+    doc = UploadedDocument(
+        owner_id=owner_id, business_id=business_id, storage_path="database",
+        **{k: v for k, v in data.items() if k in _DOC_CREATE_FIELDS},
+    )
+    session.add(doc)
+    session.flush()
+    session.add(DocumentFile(document_id=doc.id, owner_id=owner_id, content=content))
+    doc.storage_path = f"database:document_files/{doc.id}"
+    session.flush()
+    return doc
+
+
+def get_document(session: Session, owner_id: uuid.UUID, document_id: uuid.UUID) -> Optional[UploadedDocument]:
+    stmt = select(UploadedDocument).where(
+        UploadedDocument.id == document_id, UploadedDocument.owner_id == owner_id
+    )
+    return session.scalar(stmt)
+
+
+def get_document_with_content(session: Session, owner_id: uuid.UUID, document_id: uuid.UUID):
+    """Returns (document, bytes) or None. Only the owner can read a file."""
+    doc = get_document(session, owner_id, document_id)
+    if doc is None:
+        return None
+    content = session.scalar(
+        select(DocumentFile.content).where(
+            DocumentFile.document_id == doc.id, DocumentFile.owner_id == owner_id
+        )
+    )
+    return (doc, bytes(content)) if content is not None else None
+
+
+def update_document_review(session: Session, owner_id: uuid.UUID, document_id: uuid.UUID, data: dict):
+    doc = get_document(session, owner_id, document_id)
+    if doc is None:
+        return None
+    for key, value in data.items():
+        if key in _DOC_REVIEW_FIELDS:
+            setattr(doc, key, value)
+    session.flush()
+    return doc
+
+
+def delete_document(session: Session, owner_id: uuid.UUID, document_id: uuid.UUID) -> bool:
+    doc = get_document(session, owner_id, document_id)
+    if doc is None:
+        return False
+    session.execute(delete(DocumentFile).where(
+        DocumentFile.document_id == doc.id, DocumentFile.owner_id == owner_id))
+    session.delete(doc)
+    session.flush()
+    return True
