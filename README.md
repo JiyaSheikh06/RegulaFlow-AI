@@ -201,7 +201,11 @@ RegulaFlowAI/
 ├── requirements.txt
 ├── .env.example
 ├── README.md
+├── packages.txt
 │
+├── agents/
+|   ├── ...
+|
 ├── core/
 │   ├── config.py
 │   └── ...
@@ -215,6 +219,15 @@ RegulaFlowAI/
 │   └── chroma/
 │       └── regulatory/
 │
+├── db/
+|   ├── ...
+|
+├── documents/
+|   ├── ...
+|
+├── rag/
+|   ├── ...
+|
 ├── scripts/
 │   ├── ...
 │
@@ -353,3 +366,20 @@ By combining verified regulatory knowledge, RAG-based intelligence, document ana
 </p>
 
 <hr>
+
+
+---
+
+## 👩‍💻 Project Lead & Developer
+
+**Javairiya Naeem**
+
+Team Lead & AI Developer — RegulaFlow AI
+
+Computer Science graduate passionate about Generative AI, Agentic AI, and building intelligent applications.
+
+- Led the collaborative development of RegulaFlow AI.
+- Contributed to AI application development and RAG-based regulatory knowledge retrieval.
+- Worked on integrating AI-powered solutions for regulatory compliance.
+
+🔗 **GitHub:** [@JiyaSheikh06](https://github.com/JiyaSheikh06)
