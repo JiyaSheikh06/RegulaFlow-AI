@@ -122,3 +122,40 @@ class ComplianceRequirement(Base):
         String(30), default="needs_verification", server_default="needs_verification"
     )
     created_at: Mapped[datetime] = _created()
+
+    # ------------------------------------------------------------ Phase 4: assessments (owner-scoped)
+class ComplianceAssessment(Base):
+    __tablename__ = "compliance_assessments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    business_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("businesses.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(20))
+    model_name: Mapped[str] = mapped_column(String(80), default="")
+    profile_snapshot: Mapped[dict] = mapped_column(JSON, default=dict)
+    missing_info: Mapped[list] = mapped_column(JSON, default=list)
+    notes: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = _created()
+
+
+class AssessmentItem(Base):
+    __tablename__ = "assessment_items"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    assessment_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("compliance_assessments.id", ondelete="CASCADE"), index=True
+    )
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    area: Mapped[str] = mapped_column(String(150))
+    requirement_name: Mapped[str] = mapped_column(String(300))
+    department: Mapped[str] = mapped_column(String(200))
+    applicability: Mapped[str] = mapped_column(String(40))
+    legal_nature: Mapped[str] = mapped_column(String(40))
+    explanation: Mapped[str] = mapped_column(Text)
+    conditions: Mapped[list] = mapped_column(JSON, default=list)
+    required_documents: Mapped[list] = mapped_column(JSON, default=list)
+    sources: Mapped[list] = mapped_column(JSON, default=list)
+    verification_status: Mapped[str] = mapped_column(String(40))
+    needs_review: Mapped[bool] = mapped_column(default=False)
+    review_reason: Mapped[str] = mapped_column(Text, default="")
