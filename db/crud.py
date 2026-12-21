@@ -11,8 +11,7 @@ from typing import Optional
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from db.models import Business, ComplianceTask, UploadedDocument, User
-
+from db.models import AssessmentItem, Business, ComplianceAssessment, ComplianceTask, UploadedDocument, User
 
 # ------------------------------------------------------------ users (authentication only)
 def get_user_by_email(session: Session, email: str) -> Optional[User]:
@@ -80,3 +79,49 @@ def list_documents(session: Session, owner_id: uuid.UUID, business_id: Optional[
     if business_id is not None:
         stmt = stmt.where(UploadedDocument.business_id == business_id)
     return list(session.scalars(stmt.order_by(UploadedDocument.uploaded_at)))
+
+# ------------------------------------------------------------ assessments (owner-scoped)
+_ITEM_FIELDS = {
+    "area", "requirement_name", "department", "applicability", "legal_nature", "explanation",
+    "conditions", "required_documents", "sources", "verification_status", "needs_review", "review_reason",
+}
+_ASSESSMENT_FIELDS = {"status", "model_name", "profile_snapshot", "missing_info", "notes"}
+
+
+def create_assessment(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID,
+                      data: dict, items: list[dict]) -> ComplianceAssessment:
+    """Raises PermissionError if the business does not belong to owner_id."""
+    if get_business(session, owner_id, business_id) is None:
+        raise PermissionError("Business not found for this user.")
+    assessment = ComplianceAssessment(
+        owner_id=owner_id, business_id=business_id,
+        **{k: v for k, v in data.items() if k in _ASSESSMENT_FIELDS},
+    )
+    session.add(assessment)
+    session.flush()
+    for position, item in enumerate(items):
+        session.add(AssessmentItem(
+            assessment_id=assessment.id, owner_id=owner_id, position=position,
+            **{k: v for k, v in item.items() if k in _ITEM_FIELDS},
+        ))
+    session.flush()
+    return assessment
+
+
+def get_latest_assessment(session: Session, owner_id: uuid.UUID, business_id: uuid.UUID):
+    """Returns (assessment, items) for the newest assessment of this user's business, or None."""
+    stmt = (
+        select(ComplianceAssessment)
+        .where(ComplianceAssessment.owner_id == owner_id, ComplianceAssessment.business_id == business_id)
+        .order_by(ComplianceAssessment.created_at.desc())
+        .limit(1)
+    )
+    assessment = session.scalar(stmt)
+    if assessment is None:
+        return None
+    items = list(session.scalars(
+        select(AssessmentItem)
+        .where(AssessmentItem.assessment_id == assessment.id, AssessmentItem.owner_id == owner_id)
+        .order_by(AssessmentItem.position)
+    ))
+    return assessment, items
