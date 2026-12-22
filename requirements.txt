@@ -1,13 +1,28 @@
-streamlit>=1.40,<2.0
-python-dotenv>=1.0,<2.0
-sqlalchemy>=2.0,<3.0
-psycopg2-binary>=2.9,<3.0
-bcrypt>=4.1,<6.0
-pydantic[email]>=2.6,<3.0
-pymupdf>=1.24,<2.0
-sentence-transformers>=3.0,<6.0
-chromadb>=0.5,<2.0
-langchain-groq>=0.3,<2.0
-langchain-text-splitters>=0.3,<2.0
-pytesseract>=0.3.10,<1.0
-pillow>=10.0,<12.0
+# streamlit>=1.40,<2.0
+# python-dotenv>=1.0,<2.0
+# sqlalchemy>=2.0,<3.0
+# psycopg2-binary>=2.9,<3.0
+# bcrypt>=4.1,<6.0
+# pydantic[email]>=2.6,<3.0
+# pymupdf>=1.24,<2.0
+# sentence-transformers>=3.0,<6.0
+# chromadb>=0.5,<2.0
+# langchain-groq>=0.3,<2.0
+# langchain-text-splitters>=0.3,<2.0
+# pytesseract>=0.3.10,<1.0
+# pillow>=10.0,<12.0
+
+streamlit==1.68.0
+python-dotenv==1.2.4
+sqlalchemy==2.1.10
+psycopg2-binary==2.9.13
+bcrypt==5.1.0
+pydantic[email]==2.14.4
+email-validator==2.4.0
+pymupdf==1.28.2
+sentence-transformers==5.7.0
+chromadb==1.5.9
+langchain-groq==1.2.1
+langchain-text-splitters==1.2.0
+pytesseract==0.3.13
+pillow==11.3.0
