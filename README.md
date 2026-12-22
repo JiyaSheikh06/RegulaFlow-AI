@@ -5,285 +5,201 @@
 <p align="center">
   <img src="https://img.shields.io/badge/AI-Powered-7C3AED?style=for-the-badge" alt="AI-Powered" />&nbsp;
   <img src="https://img.shields.io/badge/RAG-Enabled-2563EB?style=for-the-badge" alt="RAG-Enabled" />&nbsp;
-  <img src="https://img.shields.io/badge/Agentic_AI-Ready-0D9488?style=for-the-badge" alt="AgenticAI-Ready" />&nbsp;
-  <img src="https://img.shields.io/badge/Region-Punjab%2C%20Pakistan-16A34A?style=for-the-badge" alt="Punjab-Pakistan" />
+  <img src="https://img.shields.io/badge/Agentic_AI-Ready-0D9488?style=for-the-badge" alt="Agentic AI Ready" />&nbsp;
+  <img src="https://img.shields.io/badge/Region-Punjab%2C%20Pakistan-16A34A?style=for-the-badge" alt="Punjab, Pakistan" />
 </p>
 
 <p align="center">
-  <b>An AI-powered regulatory compliance assistant designed to simplify complex regulations for small and medium-sized food businesses in Punjab, Pakistan.</b>
+  <b>An AI-assisted regulatory compliance helper for food businesses in Punjab, Pakistan: restaurants, cafes, bakeries, catering and food manufacturing.</b>
 </p>
+
+> **Important:** RegulaFlow AI is a hackathon MVP that gives guidance only, based on the official documents listed in `data/regulatory_docs/sources.json`. It is not a government authority or legal advice. It cannot certify that a business is compliant, or confirm that a document is genuine or legally valid. AI can make mistakes. Anything uncertain is marked **Needs Verification** and should be confirmed with the relevant authority.
 
 ---
 
 ## 📌 Overview
 
-Navigating regulatory requirements can be complicated and time-consuming for small and medium-sized businesses. Business owners often struggle to identify applicable laws, understand licensing requirements, manage documentation, and keep track of compliance obligations.
+Small and medium-sized food businesses often struggle to identify applicable laws, understand licensing requirements, manage documents and track obligations.
 
-**RegulaFlow AI** aims to simplify this process through AI-powered regulatory intelligence.
+**RegulaFlow AI** brings official regulatory information, document review, compliance planning and an AI assistant into one system, so businesses get structured, source-backed guidance instead of searching lengthy legal documents.
 
-The platform brings verified regulatory information, intelligent document analysis, personalized compliance planning, and an AI assistant into one centralized system.
-
-Instead of manually searching through lengthy legal documents, businesses can interact with relevant regulatory information and receive structured, source-backed guidance.
-
-### 🎯 Our Mission
-
-To make regulatory compliance more accessible, understandable, and manageable for businesses through AI.
+**Our mission:** make regulatory compliance more accessible, understandable and manageable through AI.
 
 ---
 
 ## ✨ Key Features
 
-### 1. 🏢 Business Onboarding & Profiling
+### 🏢 Business Onboarding
+- Sign up and sign in, with passwords stored as bcrypt hashes.
+- Business profile built through a 4-step onboarding wizard.
 
-- Secure user authentication.
-- Business registration and profile management.
-- Collect business type, location, size, and operational details.
-- Build a business-specific compliance profile.
+### 🔍 Compliance Assessment
+- Finds requirements that may apply, using retrieval from official sources.
+- Shows why each item may apply, its conditions and its source.
+- Statuses: Mandatory, Conditionally Applicable, Not Applicable, Informational, Needs Verification.
 
-### 2. 📚 Regulatory Knowledge Base
+### 📄 My Documents (optional)
+- Upload PDF, JPG or PNG files.
+- Text is read with PyMuPDF or Tesseract OCR and given an automatic review.
 
-- Centralized collection of verified regulatory documents.
-- Punjab-specific and relevant federal regulations.
-- Organized regulatory information from PFA, EPA, PRA, PERA, and FBR.
-- Document metadata, source URLs, and verification information.
-- Semantic search using Retrieval-Augmented Generation (RAG).
+### 📋 Action Plan
+- Tasks generated from the assessment and documents, with priorities, sources and status tracking.
+- Due dates appear only when an official source states one. User reminders are not legal deadlines.
 
-### 3. 🤖 AI Regulatory Assistant
+### 📊 Dashboard
+- Figures calculated from the signed-in user's own records.
 
-- Ask questions in natural language.
-- Retrieve relevant regulatory provisions.
-- Generate answers using retrieved document context.
-- Provide supporting sources with regulatory responses.
-- Identify when relevant information is unavailable instead of inventing an answer.
-
-### 4. 🔍 Requirement Discovery Agent
-
-- Analyze business profiles.
-- Identify potentially applicable regulatory requirements.
-- Classify requirements as:
-  - Mandatory
-  - Conditionally Applicable
-  - Not Applicable
-  - Informational
-  - Needs Verification
-
-### 5. 📄 Document Intelligence
-
-- Upload relevant business documents.
-- Extract information from PDFs and images.
-- Identify document details and important dates.
-- Flag missing, expired, or uncertain information.
-- Highlight documents requiring further verification.
-
-### 6. 📋 Personalized Compliance Planning
-
-- Generate business-specific compliance checklists.
-- Organize requirements by priority.
-- Identify relevant deadlines where verified.
-- Create actionable compliance tasks.
-- Help businesses track their progress.
-
-### 7. 📊 Compliance Dashboard
-
-- Centralized business compliance overview.
-- Task and requirement tracking.
-- Document status visibility.
-- Progress monitoring.
+### 🤖 AI Assistant
+- Answers questions from official sources and the user's own records.
+- Says when information is unavailable instead of inventing an answer.
 
 ---
 
-## 🧠 How RegulaFlow AI Works
-
-The platform follows a modular AI-powered workflow.
+## 🧠 How It Works
 
 ```mermaid
 flowchart TD
     A["Business Registration"] --> B["Business Profile"]
     B --> C["Requirement Discovery"]
-    C --> D["Regulatory Knowledge Base"]
-    D --> E["RAG Retrieval Engine"]
-    E --> F["AI Regulatory Assistant"]
-    F --> G["Personalized Compliance Plan"]
-    H["Business Document Upload"] --> I["Document Intelligence"]
-    I --> J["Document Review"]
-    J --> G
-    G --> K["Compliance Dashboard"]
+    K["Regulatory Knowledge Base"] --> C
+    C --> G["Action Plan"]
+    H["Document Upload (optional)"] --> I["Document Review"]
+    I --> G
+    G --> D["Dashboard"]
+    K --> F["AI Assistant"]
 ```
 
 ### 🔎 RAG Pipeline
-
-The regulatory knowledge base uses Retrieval-Augmented Generation to ground AI responses in verified regulatory documents.
 
 ```mermaid
 flowchart TD
     A["Official Regulatory PDFs"] --> B["Text Extraction"]
     B --> C["Text Cleaning"]
-    C --> D["Document Chunking"]
+    C --> D["Chunking"]
     D --> E["Sentence Transformers Embeddings"]
     E --> F["ChromaDB Vector Store"]
     G["User Question"] --> H["Semantic Retrieval"]
     F --> H
-    H --> I["Relevant Regulatory Context"]
+    H --> I["Relevant Context"]
     I --> J["Groq LLM"]
     J --> K["Source-Backed Answer"]
 ```
-
-**Core RAG principles:**
-
-- Use verified regulatory sources only.
-- Preserve document metadata.
-- Retrieve relevant passages before generating answers.
-- Include supporting source information.
-- Avoid unsupported regulatory claims.
 
 ---
 
 ## 🏛️ Regulatory Coverage
 
-The initial knowledge base focuses on Punjab, Pakistan, and relevant federal requirements.
+| Department | Regulatory Focus |
+| --- | --- |
+| PFA | Food safety, licensing, food standards and regulations |
+| EPA | Environmental protection requirements |
+| PRA | Punjab sales tax on services |
+| PERA | Relevant enforcement and regulatory framework |
+| FBR | Federal taxation and registration requirements |
 
-| Department | Regulatory Focus                                       |
-| ---------- | ------------------------------------------------------ |
-| PFA        | Food safety, licensing, food standards and regulations |
-| EPA        | Environmental protection and applicable requirements   |
-| PRA        | Punjab sales tax on services                           |
-| PERA       | Relevant enforcement and regulatory framework          |
-| FBR        | Federal taxation and registration requirements         |
-
-*Regulatory applicability depends on the business profile, location, and relevant legal provisions. Coverage will be limited to verified documents and supported locations.*
+### Known Limitations
+- Sources are **Punjab-wide and federal**. City authority rules are **not covered**. Lahore, Faisalabad, Rawalpindi and Multan are planned. Other cities are accepted, but the app states that verified coverage has not been added.
+- Some regulations are scanned images and are not searchable yet, so questions about them show Needs Verification.
+- Document reading is English only, and OCR and AI can make mistakes.
+- Refreshing the browser signs the user out.
+- No email verification or password reset.
+- Login lockout is per account, not per IP address.
+- Free-tier hosting limits apply. The first question after a restart is slow.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Component                   | Technology                |
-| --------------------------- | ------------------------- |
-| Frontend                    | Streamlit                 |
-| Backend / Application Logic | Python                    |
-| Database                    | Supabase PostgreSQL       |
-| ORM                         | SQLAlchemy                |
-| LLM                         | Groq API                  |
-| Embeddings                  | Sentence Transformers     |
-| Vector Database             | ChromaDB                  |
-| RAG Framework               | LangChain                 |
-| PDF Processing              | PyMuPDF                   |
-| OCR                         | Tesseract OCR             |
-| Data Validation             | Pydantic                  |
-| Version Control             | Git & GitHub              |
-| Deployment                  | Streamlit Community Cloud |
-
----
-
-## 🏗️ Development Roadmap
-
-The project is organized into modular development phases.
-
-| Phase | Development Area                | Scope                                                            |
-| ----- | ------------------------------- | ---------------------------------------------------------------- |
-| 0     | Project Foundation              | Project structure, configuration, UI foundation                  |
-| 1     | Authentication & Database       | User authentication and database integration                     |
-| 2     | Business Onboarding             | Business profiles and onboarding workflow                        |
-| 3     | Regulatory Knowledge Base & RAG | PDF ingestion, embeddings, retrieval and source-backed responses |
-| 4     | Requirement Discovery Agent     | Business-specific regulatory requirement identification          |
-| 5     | Document Intelligence           | Document extraction, analysis and verification flags             |
-| 6     | Compliance Planning Agent       | Personalized checklists and action plans                         |
-| 7     | Dashboard & AI Assistant        | Integrated dashboard and regulatory assistant                    |
-| 8     | Testing & Deployment            | Validation, security, testing and deployment                     |
-
----
-
-## 📂 Project Structure
-
-```text
-RegulaFlowAI/
-│
-├── app.py
-├── requirements.txt
-├── .env.example
-├── README.md
-├── packages.txt
-│
-├── agents/
-|   ├── ...
-|
-├── core/
-│   ├── config.py
-│   └── ...
-│
-├── data/
-│   ├── regulatory_docs/
-│   │   ├── sources.json
-│   │   ├── eval_questions.json
-│   │   └── ...
-│   │
-│   └── chroma/
-│       └── regulatory/
-│
-├── db/
-|   ├── ...
-|
-├── documents/
-|   ├── ...
-|
-├── planning/
-|   ├── ...
-|
-├── rag/
-|   ├── ...
-|
-├── scripts/
-│   ├── ...
-│
-├── ui/
-│   └── ...
-│
-└── views/
-    └── ...
-```
+| Component | Technology |
+| --- | --- |
+| Frontend | Streamlit |
+| Application Logic | Python |
+| Database | Supabase PostgreSQL |
+| ORM | SQLAlchemy |
+| Data Validation | Pydantic |
+| LLM | Groq API |
+| RAG Framework | LangChain |
+| Embeddings | Sentence Transformers (local) |
+| Vector Database | ChromaDB |
+| PDF and OCR | PyMuPDF, Tesseract OCR |
+| Deployment | Streamlit Community Cloud |
 
 ---
 
 ## ⚙️ Installation & Setup
 
-### 1. Clone the Repository
+**Requirements:** Python 3.10 or newer, Git, a Supabase project, a Groq API key, and Tesseract OCR (optional but recommended).
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/JiyaSheikh06/RegulaFlow-AI.git
-cd RegulaFlowAI
-```
-
-### 2. Create a Virtual Environment
-
-```bash
+cd RegulaFlow-AI
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the environment:
 
 ```powershell
-.venv\Scripts\activate
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+The first install is large because Sentence Transformers includes PyTorch.
 
-Create a `.env` file using `.env.example` as a reference.
+### 2. Environment variables
 
-```env
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=openai/gpt-oss-120b
-```
+Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 
-Add other required database settings as the relevant modules are configured.
+| Variable | Meaning |
+| --- | --- |
+| `APP_ENV` | `development` or `production` |
+| `DATABASE_URL` | Supabase **Session pooler** connection string |
+| `GROQ_API_KEY` | Your Groq API key |
+| `GROQ_MODEL` | A model available in your Groq console, for example `openai/gpt-oss-120b` |
+| `TESSERACT_CMD` | Windows only: full path to `tesseract.exe`, without quotes |
 
-**Important:** Never commit API keys, passwords, or other secrets to GitHub.
+### 3. Supabase
+1. Create a project at supabase.com. Use a database password with letters and numbers only.
+2. Click **Connect** and choose the **Session pooler** string (host contains `pooler.supabase.com`, user is `postgres.<project-ref>`). The direct connection can fail on IPv4-only networks.
+3. Add it to `.env`, replacing `[YOUR-PASSWORD]` (including the brackets) with your password.
+4. Create the tables and enable row-level security:
+   ```bash
+   python -m scripts.check_db
+   python -m scripts.init_db
+   ```
+5. For a database created in an earlier version, run `python -m scripts.check_deployment` to find missing tables or columns.
 
-### 5. Run the Application
+### 4. Groq
+Create an API key in the Groq console. Models are retired over time, so confirm `GROQ_MODEL` against the console list. Use **Settings > Test AI connection** in the app to check it.
+
+### 5. Tesseract OCR
+- Windows: install the UB Mannheim build with English data and set `TESSERACT_CMD`.
+- Streamlit Cloud: `packages.txt` installs it automatically.
+- Without Tesseract, text-based PDFs still work, but scans and photos cannot be read.
+
+### 6. Knowledge base (ChromaDB)
+1. Put official government PDFs under `data/regulatory_docs/`.
+2. List each one in `data/regulatory_docs/sources_master.json` with its title, department and source URL. Set `"verified": true` only after checking it on the official site.
+3. Build and test the index:
+   ```bash
+   python -m scripts.build_sources
+   python -m rag.ingest
+   python -m scripts.ask "your question" --retrieval-only
+   ```
+
+The index in `data/chroma/regulatory/` contains public regulation text only. Re-run `rag.ingest` when sources change, then restart the app.
+
+### 7. Run
 
 ```bash
 streamlit run app.py
@@ -291,96 +207,79 @@ streamlit run app.py
 
 ---
 
-## 🧪 Testing & Validation
+## 🧪 Testing
 
-RegulaFlow AI emphasizes reliable and source-grounded regulatory information.
+```bash
+python -m scripts.run_all_tests              # offline, security and deployment checks
+python -m scripts.run_all_tests --with-live  # also runs real Groq checks
+python -m scripts.check_security
+python -m scripts.check_deployment
+```
 
-Testing includes:
-
-- Regulatory document extraction and ingestion.
-- Metadata validation.
-- Semantic retrieval relevance.
-- Answer accuracy against retrieved context.
-- Source attribution and traceability.
-- Handling questions with no relevant regulatory evidence.
-- Business-specific requirement classification.
-- Document extraction and validation.
-- Authentication and data isolation.
-- Application functionality and deployment checks.
+Reports are saved in `data/test_reports/` (git-ignored). Tests create and delete throwaway users in your database.
 
 ---
 
-## 🔐 Responsible AI & Data Reliability
+## ☁️ Deploying to Streamlit Community Cloud
 
-Regulatory information must be handled carefully.
+1. Run `python -m scripts.check_deployment` and fix any FAIL.
+2. Run `python -m scripts.check_deployment --pins` and paste the exact versions into `requirements.txt`.
+3. Make sure `data/chroma/` is **not** in `.gitignore`, then run `git add data/chroma`.
+4. Run `python -m scripts.check_security`, then push to GitHub.
+5. At share.streamlit.io, create an app from your repository and set the main file to `app.py`.
+6. In **Advanced settings**, choose a Python version and add your secrets (see `.streamlit/secrets.toml.example`):
+   ```toml
+   APP_ENV = "production"
+   DATABASE_URL = "postgresql://postgres.<project-ref>:<your-password>@<pooler-host>:5432/postgres"
+   GROQ_API_KEY = "<your key>"
+   GROQ_MODEL = "openai/gpt-oss-120b"
+   ```
+7. Deploy, then check System readiness and **Test AI connection** under **Settings**.
+8. Before a demo, wake the app and ask one question so the embedding model downloads.
 
-RegulaFlow AI follows these principles:
+---
 
-- **Verified Sources:** Use official regulatory documents and verified sources.
-- **Source Traceability:** Provide supporting regulatory references.
-- **No Fabricated Information:** Never invent laws, fees, deadlines, dates, or source URLs.
-- **Uncertainty Handling:** Flag incomplete, conflicting, or uncertain information.
-- **Human Review:** Refer uncertain cases for human or professional verification.
-- **Data Separation:** Keep public regulatory knowledge separate from customer-uploaded documents.
-- **Privacy:** Protect business information and user data.
+## 🔐 Security, Privacy & Responsible AI
 
-> RegulaFlow AI is an informational compliance-support platform, not a government authority or a substitute for professional legal advice. It does not certify legal compliance or guarantee regulatory approval.
+- **Verified sources:** official documents only, with traceable references. No invented laws, fees, deadlines or links.
+- **Human review:** uncertain cases are flagged for professional verification.
+- **Secrets:** kept in `.env` locally and Streamlit secrets in production, never displayed.
+- **Accounts:** bcrypt password hashes; five wrong attempts lock an account for 15 minutes.
+- **User isolation:** customer data queries are filtered by the server-side session's user id. Row-level security blocks Supabase's public API; the app uses a server credential, so isolation is enforced in code and checked by tests.
+- **Uploads:** PDF, JPG, JPEG or PNG, checked by content, maximum 5 MB and 20 PDF pages, no password-protected PDFs. Files are stored privately in the database; extracted text is not stored.
+- **AI processing:** if "Use AI" is ticked during upload, up to 8,000 characters of document text are sent to Groq.
 
 ---
 
 ## 🌟 Future Scope
 
-- Expanded regulatory coverage across additional cities and provinces.
-- Urdu-language regulatory assistance.
+- Coverage for more cities and provinces.
+- Urdu-language assistance.
 - Automated regulatory updates and change detection.
-- More advanced multi-agent coordination.
-- Improved compliance analytics and reporting.
-- Government portal integrations, subject to official access and authorization.
-- Enhanced document verification workflows.
+- Advanced multi-agent coordination and analytics.
+- Government portal integrations, subject to official authorization.
+- Stronger document verification workflows.
 
 ---
 
 ## 👥 Team
 
-**RegulaFlow AI** is developed collaboratively by a team working across research, development, and project presentation.
-
-| Team Member              | Contribution                   |
-| ------------------       | ------------------------------ |
-| Javairiya Naeem          | Team Lead & AI Developer       |
-| Syed Imad Uddin          | AI implementation Developer    |
-| Muhammad Musa khan Niazi | Full Stack Developer           |
-| Haseeb Ahmad             | Regulatory Research Lead       |
-| Adeeba Khalid            | Technical Documentation        |
-| Hasham ur Rahman         | Presentation and pitch Support |
+| Team Member | Contribution |
+| --- | --- |
+| Javairiya Naeem ([@JiyaSheikh06](https://github.com/JiyaSheikh06)) | Team Lead & AI Developer |
+| Syed Imad Uddin | AI Implementation Developer |
+| Muhammad Musa Khan Niazi | Full Stack Developer |
+| Haseeb Ahmad | Regulatory Research Lead |
+| Adeeba Khalid | Technical Documentation |
+| Hasham ur Rahman | Presentation and Pitch Support |
 
 ---
 
-## 💡 Why RegulaFlow AI?
+## 📄 Licences
 
-Regulatory compliance should not require business owners to spend hours navigating complicated legal documents.
-
-By combining verified regulatory knowledge, RAG-based intelligence, document analysis, and personalized compliance workflows, RegulaFlow AI aims to turn complex regulatory information into clear and actionable guidance.
+PyMuPDF is released under the AGPL or a commercial licence. Check its terms before any commercial launch.
 
 <p align="center">
   <strong>RegulaFlow AI</strong><br>
   <em>Understand Regulations. Simplify Compliance. Focus on Your Business.</em>
 </p>
-
-<hr>
-
-
----
-
-## 👩‍💻 Project Lead & Developer
-
-**Javairiya Naeem**
-
-Team Lead & AI Developer — RegulaFlow AI
-
-Computer Science graduate passionate about Generative AI, Agentic AI, and building intelligent applications.
-
-- Led the collaborative development of RegulaFlow AI.
-- Contributed to AI application development and RAG-based regulatory knowledge retrieval.
-- Worked on integrating AI-powered solutions for regulatory compliance.
-
-🔗 **GitHub:** [@JiyaSheikh06](https://github.com/JiyaSheikh06)

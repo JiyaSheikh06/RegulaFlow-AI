@@ -1,4 +1,6 @@
 """RegulaFlow AI: Streamlit entry point. Run with: streamlit run app.py"""
+import logging
+
 import streamlit as st
 
 from core.config import APP_NAME, TAGLINE
@@ -10,6 +12,11 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+for noisy in ("httpx", "httpcore", "urllib3", "chromadb", "sentence_transformers"):
+    logging.getLogger(noisy).setLevel(logging.WARNING)
+logger = logging.getLogger("regulaflow")
 
 from core.auth import is_authenticated  # noqa: E402
 from core.navigation import DEFAULT_PAGE, get_current_page  # noqa: E402
@@ -44,4 +51,10 @@ if not is_authenticated():
     st.stop()
 
 render_sidebar()
-PAGES.get(get_current_page(), PAGES[DEFAULT_PAGE])()
+page = get_current_page()
+try:
+    PAGES.get(page, PAGES[DEFAULT_PAGE])()
+except Exception:  # st.rerun() and st.stop() are not caught here
+    logger.exception("Unhandled error on page %s", page)
+    st.error("Something went wrong on this page. Please try again, or go back to the Dashboard. "
+             "If it keeps happening, please tell the team.")

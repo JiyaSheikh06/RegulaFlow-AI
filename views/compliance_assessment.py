@@ -1,4 +1,5 @@
 """Compliance Assessment: runs the Requirement Discovery Agent and shows the results."""
+from core.coverage import coverage_message, coverage_status
 from __future__ import annotations
 
 import logging
@@ -225,6 +226,9 @@ def render() -> None:
     st.caption("This tool gives guidance only, based on the official sources listed. It is not legal advice and "
                "does not certify compliance. Rules set by your local city authority are not covered.")
 
+    if coverage_status(business["city"]) == "unsupported":
+        st.warning(coverage_message(business["city"]))
+        
     problems = []
     if not get_settings().groq_configured:
         problems.append("The AI service is not configured (add GROQ_API_KEY to .env and restart).")

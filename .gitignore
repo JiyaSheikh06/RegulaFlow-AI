@@ -1,11 +1,23 @@
+# Environments and secrets
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Editors and OS
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
+
+# Customer data and generated test output (never commit)
 data/customer_uploads/
 data/sample_uploads/
+data/test_reports/

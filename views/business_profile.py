@@ -86,7 +86,7 @@ def _coverage_notice(city: str) -> None:
     message = coverage_message(city)
     if status == "verified":
         st.success(message)
-    elif status == "pending":
+    elif status in ("pending", "province"):
         st.info(message)
     else:
         st.warning(message)
