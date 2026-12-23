@@ -1,5 +1,4 @@
 """Compliance Assessment: runs the Requirement Discovery Agent and shows the results."""
-from core.coverage import coverage_message, coverage_status
 from __future__ import annotations
 
 import logging
@@ -18,6 +17,7 @@ from core.auth import current_user_id
 from core.business_service import load_business
 from core.config import get_settings
 from core.constants import BUSINESS_CATEGORIES, BUSINESS_STRUCTURES, OPERATING_STATUSES
+from core.coverage import coverage_message, coverage_status
 from core.database import DatabaseNotConfigured
 from core.navigation import set_current_page
 from ui.components import (
